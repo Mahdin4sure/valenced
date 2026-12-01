@@ -17,8 +17,8 @@ android {
         applicationId = "app.vendetta.xposed"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 10300
-        versionName = "1.3.0"
+        versionCode = 1000
+        versionName = "1.0.0"
     }
 
     sourceSets {
