@@ -20,8 +20,8 @@ val valencedIcon = patch(DiscordStrings.valencedIconPatch) {
     compatibleWith(DISCORD)
 
     execute {
-        resources.addColor(BACKGROUND, "#FF37EBFF")
-        resources.addColor(FOREGROUND, "#FF000000")
+        resources.addColor(BACKGROUND, "#FF3AB8BA")   // teal background
+        resources.addColor(FOREGROUND, "#FFFFFFFF")   // full white tint
         for (icon in LAUNCHER_ICONS) {
             // Some icons may not exist due to resource shrinking
             if (!resources.exists("mipmap", icon)) continue
