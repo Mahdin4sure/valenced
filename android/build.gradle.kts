@@ -18,7 +18,7 @@ android {
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 10401
-        versionName = "1.4.1"
+        versionName = "1.4.0"
     }
 
     sourceSets {
