@@ -14,9 +14,9 @@
     <string name="package_name_option_description">The package name to install Discord under.</string>
 
     <string name="valenced_icon">Vendetta icon</string>
-    <string name="valenced_icon_description">Puts Discord\'s launcher icon on Vendetta\'s turquoise.</string>
+    <string name="valenced_icon_description">Puts Discord\'s launcher icon on Vendetta\'s cyan.</string>
 
-    <string name="valenced">VendettaXposed</string>
+    <string name="valenced">Vendetta</string>
     <string name="valenced_description">Loads Vendetta and its plugins into Discord.</string>
     <string name="module_option_title">Vendetta Xposed module</string>
     <string name="module_option_description">The Vendetta Xposed module APK to load.</string>

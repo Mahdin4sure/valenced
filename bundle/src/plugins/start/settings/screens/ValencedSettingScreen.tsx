@@ -102,7 +102,7 @@ function DonateCard() {
                             >
                                 Support Vendetta
                             </Text>
-                            <Text variant="text-md/medium">
+                            <Text variant="body-md/medium">
                                 You can support the development of Vendetta by
                                 donating or contributing!
                             </Text>
