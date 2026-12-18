@@ -15,13 +15,13 @@ private val LAUNCHER_ICONS = listOf(
 private const val BACKGROUND = "valenced_icon_background"
 private const val FOREGROUND = "valenced_icon_foreground"
 
-val valencedIcon = patch("Valenced icon") {
-    description("Puts Discord's launcher icon on Valenced's cyan.")
+val valencedIcon = patch(DiscordPatchStrings.valencedIcon) {
+    description(DiscordPatchStrings.valencedIconDescription)
     compatibleWith(DISCORD)
 
     execute {
-        resources.addColor(BACKGROUND, "#FF37EBFF")
-        resources.addColor(FOREGROUND, "#FF000000")
+        resources.addColor(BACKGROUND, "#FF3AB8BA")   // teal background
+        resources.addColor(FOREGROUND, "#FFFFFFFF")   // full white tint
         for (icon in LAUNCHER_ICONS) {
             // Some icons may not exist due to resource shrinking
             if (!resources.exists("mipmap", icon)) continue

@@ -23,7 +23,7 @@ env:
   # Keep in sync with `javaVersion` in gradle/libs.versions.toml.
   JAVA_VERSION: 25
   # Repository receiving the generated `@valenced/types` package.
-  TYPES_REPO: Valenced/valenced-types
+  TYPES_REPO: Mahdin4sure/valenced-types
 
 jobs:
   release:

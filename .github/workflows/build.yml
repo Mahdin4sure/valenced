@@ -53,7 +53,6 @@ jobs:
       # the step fails visibly but the JS bundle, APKs and tests still run.
       - name: Install the Reseam CLI and a bundle signing key
         id: reseam
-        continue-on-error: true
         run: |
           mkdir -p "$RUNNER_TEMP/reseam"
           version=$(sed -n 's/.*id("app.reseam.workspace") version "\(.*\)".*/\1/p' android/patches/settings.gradle.kts)
