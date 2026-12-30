@@ -33,6 +33,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          submodules: true
           persist-credentials: false
 
       - name: Setup JDK
@@ -49,10 +50,7 @@ jobs:
           cache-hash: ${{ hashFiles('bundle/deno.lock') }}
 
       # Use a temp key here instead.
-      # Only needed for the Reseam patch bundle. If the engine can't be downloaded,
-      # the step fails visibly but the JS bundle, APKs and tests still run.
       - name: Install the Reseam CLI and a bundle signing key
-        id: reseam
         run: |
           mkdir -p "$RUNNER_TEMP/reseam"
           version=$(sed -n 's/.*id("app.reseam.workspace") version "\(.*\)".*/\1/p' android/patches/settings.gradle.kts)
@@ -79,6 +77,27 @@ jobs:
             echo "::notice::No keystore available, release APK will be unsigned."
           fi
 
+      - name: Resolve Theos revision
+        id: theos
+        run: |
+          echo "revision=$(git ls-remote https://github.com/theos/theos HEAD | cut -f 1)-$(git ls-remote https://github.com/theos/sdks HEAD | cut -f 1)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Theos
+        uses: actions/cache@v6
+        with:
+          path: ${{ github.workspace }}/theos
+          key: ${{ runner.os }}-${{ steps.theos.outputs.revision }}
+
+      - name: Install Theos
+        uses: Randomblock1/theos-action@v1
+
+      - name: Cache Kotlin/Native
+        uses: actions/cache@v6
+        with:
+          path: ~/.konan
+          key: ${{ runner.os }}-konan-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: ${{ runner.os }}-konan-
+
       - name: Build and test
         env:
           KEYSTORE_FILE: ${{ steps.keystore.outputs.file }}
@@ -92,10 +111,8 @@ jobs:
           :android:testDebugUnitTest
           :bundle:testBundle
           :android:api:publishToMavenLocal
-
-      - name: Build patch bundle
-        if: steps.reseam.outcome == 'success'
-        run: ./gradlew :android-patches:bundle
+          :android-patches:bundle
+          :ios:packageTweak
 
       - name: Upload test reports
         if: failure()
@@ -120,9 +137,15 @@ jobs:
           if-no-files-found: error
 
       - name: Upload patch bundle
-        if: steps.reseam.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
           name: patches
           path: android/patches/build/reseam/valenced.reseam
+          if-no-files-found: error
+
+      - name: Upload deb
+        uses: actions/upload-artifact@v7
+        with:
+          name: deb
+          path: ios/packages/*-arm64.deb
           if-no-files-found: error
